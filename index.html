@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kvetka Sinyvoka — Luxury Flower Boutique</title>
+
+    <!-- Google Fonts: Cormorant Garamond для роскошных заголовков, Montserrat для текста -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ================================
+           CSS ПЕРЕМЕННЫЕ ДЛЯ ЦВЕТОВОЙ ПАЛИТРЫ
+           ================================ */
+        :root {
+            --dark-bg: #1a1a1a;
+            --burgundy: #2d1618;
+            --cream-white: #fcfcfc;
+            --gold-accent: #d4af37;
+            --gold-dark: #b8941f;
+            --divider: rgba(255, 255, 255, 0.4);
+            --divider-subtle: rgba(255, 255, 255, 0.2);
+
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+
+            /* Кубическая кривая для плавных переходов */
+            --transition-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* ================================
+           ГЛОБАЛЬНЫЕ СТИЛИ И СБРОС
+           ================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--dark-bg);
+            color: var(--cream-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--gold-accent);
+            color: var(--dark-bg);
+        }
+
+        /* ================================
+           HERO СЕКЦИЯ: ЛОГОТИП И ПРИВЕТСТВИЕ
+           ================================ */
+
+        /* Главный контейнер Hero занимает весь экран (100vh) */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background-image: url('hero-botticelli-style.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Затемняющий оверлей для читаемости текста */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(26, 26, 26, 0.85) 0%,
+                rgba(45, 22, 24, 0.75) 50%,
+                rgba(26, 26, 26, 0.85) 100%
+            );
+            z-index: 1;
+        }
+
+        /* Контент по центру */
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            animation: fadeInUp 1.2s var(--transition-smooth);
+        }
+
+        /* Декоративная линия сверху */
+        .hero-ornament-top {
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+            margin: 0 auto 3rem;
+            opacity: 0;
+            animation: fadeIn 1s ease 0.5s forwards;
+        }
+
+        /* SVG Логотип - Цветочный орнамент */
+        .hero-logo {
+            margin: 0 auto 3rem;
+            opacity: 0;
+            animation: logoAppear 1.5s var(--transition-smooth) 0.3s forwards;
+        }
+
+        .hero-logo svg {
+            width: 150px;
+            height: 150px;
+            filter: drop-shadow(0 4px 20px rgba(212, 175, 55, 0.3));
+        }
+
+        /* Главное название бренда */
+        .hero-brand {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            color: var(--cream-white);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeInUp 1s var(--transition-smooth) 0.6s forwards;
+        }
+
+        /* Подзаголовок на белорусском */
+        .hero-subtitle-be {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 0.1em;
+            color: var(--gold-accent);
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s var(--transition-smooth) 0.8s forwards;
+        }
+
+        /* Слоган */
+        .hero-tagline {
+            font-family: var(--font-body);
+            font-size: clamp(0.8rem, 1.5vw, 1rem);
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: rgba(252, 252, 252, 0.7);
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s var(--transition-smooth) 1s forwards;
+        }
+
+        /* Декоративная линия снизу */
+        .hero-ornament-bottom {
+            width: 120px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+            margin: 0 auto 3rem;
+            opacity: 0;
+            animation: fadeIn 1s ease 1.2s forwards;
+        }
+
+        /* Кнопка CTA */
+        .hero-cta {
+            display: inline-block;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            padding: 1.2rem 3rem;
+            border: 1px solid var(--gold-accent);
+            background: transparent;
+            color: var(--gold-accent);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.4s var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeInUp 1s var(--transition-smooth) 1.4s forwards;
+        }
+
+        .hero-cta::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 100%;
+            height: 100%;
+            background: var(--gold-accent);
+            border-radius: 50%;
+            transition: transform 0.6s var(--transition-smooth);
+            z-index: -1;
+        }
+
+        .hero-cta:hover::before {
+            transform: translate(-50%, -50%) scale(2.5);
+        }
+
+        .hero-cta:hover {
+            color: var(--dark-bg);
+            border-color: var(--gold-accent);
+        }
+
+        /* Стрелка вниз для прокрутки */
+        .hero-scroll {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            cursor: pointer;
+            opacity: 0;
+            animation: fadeInBounce 2s ease 2s forwards;
+        }
+
+        .hero-scroll svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--gold-accent);
+            stroke-width: 1;
+            fill: none;
+        }
+
+        /* ================================
+           АНИМАЦИИ
+           ================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes logoAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8) rotate(-5deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        @keyframes fadeInBounce {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -20px);
+            }
+            60% {
+                opacity: 1;
+                transform: translate(-50%, 5px);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        /* ================================
+           СЕКЦИЯ: КОЛЛЕКЦИЯ К 8 МАРТА
+           ================================ */
+        .collection-section {
+            padding: 8rem 2rem;
+            background: linear-gradient(180deg, var(--dark-bg) 0%, var(--burgundy) 100%);
+            position: relative;
+        }
+
+        /* Декоративный элемент сверху */
+        .collection-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 1px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                var(--gold-accent) 50%,
+                transparent 100%);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-subtitle {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold-accent);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            color: var(--cream-white);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-description {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 300;
+            color: rgba(252, 252, 252, 0.7);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Grid для асимметричного размещения букетов */
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Отдельная карточка букета */
+        .bouquet-card {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--divider-subtle);
+            transition: transform 0.4s var(--transition-smooth),
+                        border-color 0.4s var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        /* Эффект масштабирования при наведении */
+        .bouquet-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold-accent);
+        }
+
+        /* Контейнер изображения */
+        .bouquet-image {
+            width: 100%;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .bouquet-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--transition-smooth);
+        }
+
+        .bouquet-card:hover .bouquet-image img {
+            transform: scale(1.1);
+        }
+
+        /* Информация о букете */
+        .bouquet-info {
+            padding: 2rem 1.5rem;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .bouquet-name {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--cream-white);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .bouquet-price {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: var(--gold-accent);
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Кнопка "Заказать" */
+        .btn-outline {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 0.75rem 2rem;
+            border: 1px solid var(--gold-accent);
+            background: transparent;
+            color: var(--gold-accent);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Эффект заливки золотом при наведении */
+        .btn-outline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold-accent);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn-outline:hover::before {
+            left: 0;
+        }
+
+        .btn-outline:hover {
+            color: var(--dark-bg);
+            border-color: var(--gold-accent);
+        }
+
+        /* ================================
+           СЕКЦИЯ: ОФОРМЛЕНИЕ ЗАКАЗА
+           ================================ */
+        .order-section {
+            padding: 8rem 2rem;
+            background: var(--dark-bg);
+            position: relative;
+        }
+
+        /* Декоративный элемент сверху */
+        .order-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40%;
+            height: 1px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                var(--divider) 50%,
+                transparent 100%);
+        }
+
+        .order-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Форма заказа */
+        .order-form {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        /* Группа полей формы */
+        .form-group {
+            position: relative;
+        }
+
+        /* Лейбл поля */
+        .form-label {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold-accent);
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        /* Поле ввода (только нижняя граница) */
+        .form-input {
+            width: 100%;
+            padding: 1rem 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--cream-white);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 300;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input::placeholder {
+            color: rgba(252, 252, 252, 0.4);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-bottom-color: var(--gold-accent);
+        }
+
+        /* Textarea */
+        textarea.form-input {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Кнопка отправки */
+        .btn-submit {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 1.25rem 3rem;
+            border: 1px solid var(--gold-accent);
+            background: transparent;
+            color: var(--gold-accent);
+            cursor: pointer;
+            transition: all 0.4s var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            margin-top: 1rem;
+            align-self: center;
+        }
+
+        /* Эффект заливки при наведении */
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 100%;
+            height: 100%;
+            background: var(--gold-accent);
+            border-radius: 50%;
+            transition: transform 0.5s var(--transition-smooth);
+            z-index: -1;
+        }
+
+        .btn-submit:hover::before {
+            transform: translate(-50%, -50%) scale(2);
+        }
+
+        .btn-submit:hover {
+            color: var(--dark-bg);
+            border-color: var(--gold-accent);
+        }
+
+        /* ================================
+           ФУТЕР
+           ================================ */
+        .footer {
+            padding: 4rem 2rem;
+            background: #0d0d0d;
+            text-align: center;
+            border-top: 1px solid var(--divider-subtle);
+        }
+
+        .footer-brand {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            color: var(--cream-white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold-accent);
+            margin-bottom: 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .footer-link {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            color: rgba(252, 252, 252, 0.6);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--gold-accent);
+        }
+
+        .footer-copyright {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            color: rgba(252, 252, 252, 0.4);
+            margin-top: 2rem;
+        }
+
+        /* ================================
+           АДАПТИВНОСТЬ
+           ================================ */
+        @media (max-width: 768px) {
+            .hero-brand {
+                font-size: 2.5rem;
+                letter-spacing: 0.15em;
+            }
+
+            .hero-subtitle-be {
+                font-size: 1.5rem;
+            }
+
+            .hero-logo svg {
+                width: 100px;
+                height: 100px;
+            }
+
+            .collection-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                margin-bottom: 3rem;
+            }
+
+            .collection-section,
+            .order-section {
+                padding: 4rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================================
+         HERO СЕКЦИЯ: ЛОГОТИП И ПРИВЕТСТВИЕ
+         ================================ -->
+    <section class="hero-section">
+        <div class="hero-content">
+
+            <!-- Декоративная линия сверху -->
+            <div class="hero-ornament-top"></div>
+
+            <!-- SVG Логотип - Цветочный орнамент -->
+            <div class="hero-logo">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Центральный круг -->
+                    <circle cx="100" cy="100" r="8" fill="#d4af37" opacity="0.9"/>
+
+                    <!-- Лепестки (8 лепестков по кругу) -->
+                    <!-- Верхний -->
+                    <ellipse cx="100" cy="60" rx="12" ry="30" fill="#d4af37" opacity="0.7"/>
+                    <!-- Правый верхний -->
+                    <ellipse cx="128" cy="72" rx="12" ry="30" fill="#d4af37" opacity="0.7" transform="rotate(45 128 72)"/>
+                    <!-- Правый -->
+                    <ellipse cx="140" cy="100" rx="12" ry="30" fill="#d4af37" opacity="0.7" transform="rotate(90 140 100)"/>
+                    <!-- Правый нижний -->
+                    <ellipse cx="128" cy="128" rx="12" ry="30" fill="#d4af37" opacity="0.7" transform="rotate(135 128 128)"/>
+                    <!-- Нижний -->
+                    <ellipse cx="100" cy="140" rx="12" ry="30" fill="#d4af37" opacity="0.7" transform="rotate(180 100 140)"/>
+                    <!-- Левый нижний -->
+                    <ellipse cx="72" cy="128" rx="12" ry="30" fill="#d4af37" opacity="0.7" transform="rotate(225 72 128)"/>
+                    <!-- Левый -->
+                    <ellipse cx="60" cy="100" rx="12" ry="30" fill="#d4af37" opacity="0.7" transform="rotate(270 60 100)"/>
+                    <!-- Левый верхний -->
+                    <ellipse cx="72" cy="72" rx="12" ry="30" fill="#d4af37" opacity="0.7" transform="rotate(315 72 72)"/>
+
+                    <!-- Внешний декоративный круг -->
+                    <circle cx="100" cy="100" r="70" fill="none" stroke="#d4af37" stroke-width="0.5" opacity="0.4"/>
+                    <circle cx="100" cy="100" r="75" fill="none" stroke="#d4af37" stroke-width="0.3" opacity="0.2"/>
+                </svg>
+            </div>
+
+            <!-- Название бренда -->
+            <h1 class="hero-brand">Kvetka Sinyvoka</h1>
+
+            <!-- Подзаголовок на белорусском -->
+            <p class="hero-subtitle-be">Кветка Сінявока</p>
+
+            <!-- Слоган -->
+            <p class="hero-tagline">Вечная прыгажосць · Eternal Beauty</p>
+
+            <!-- Декоративная линия снизу -->
+            <div class="hero-ornament-bottom"></div>
+
+            <!-- Кнопка призыва к действию -->
+            <a href="#collection" class="hero-cta">Паглядзець калекцыю</a>
+
+        </div>
+
+        <!-- Стрелка для прокрутки вниз -->
+        <div class="hero-scroll" onclick="document.querySelector('.collection-section').scrollIntoView({behavior: 'smooth'})">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 5v14m0 0l-7-7m7 7l7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ================================
+         СЕКЦИЯ: КОЛЛЕКЦИЯ К 8 МАРТА
+         ================================ -->
+    <section id="collection" class="collection-section">
+        <div class="section-header">
+            <p class="section-subtitle">Ексклюзіўная калекцыя</p>
+            <h2 class="section-title">Калекцыя да 8 Сакавіка</h2>
+            <p class="section-description">
+                Кожны букет — гэта мастацкае творчасць, створанае з любоўю і ўвагай да дэталяў.
+                Вечныя кветкі, якія захоўваюць сваю прыгажосць гадамі.
+            </p>
+        </div>
+
+        <div class="collection-grid">
+
+            <!-- Букет 1 -->
+            <div class="bouquet-card">
+                <div class="bouquet-image">
+                    <img src="bouquet-eternity-pink.jpg" alt="Вечность в розовом">
+                </div>
+                <div class="bouquet-info">
+                    <h3 class="bouquet-name">Вечность в розовом</h3>
+                    <p class="bouquet-price">250 BYN</p>
+                    <button class="btn-outline">Заказаць</button>
+                </div>
+            </div>
+
+            <!-- Букет 2 -->
+            <div class="bouquet-card">
+                <div class="bouquet-image">
+                    <img src="bouquet-spring-tenderness.jpg" alt="Нежность весны">
+                </div>
+                <div class="bouquet-info">
+                    <h3 class="bouquet-name">Нежность весны</h3>
+                    <p class="bouquet-price">320 BYN</p>
+                    <button class="btn-outline">Заказаць</button>
+                </div>
+            </div>
+
+            <!-- Букет 3 -->
+            <div class="bouquet-card">
+                <div class="bouquet-image">
+                    <img src="bouquet-royal-garden.jpg" alt="Королевский сад">
+                </div>
+                <div class="bouquet-info">
+                    <h3 class="bouquet-name">Королевский сад</h3>
+                    <p class="bouquet-price">450 BYN</p>
+                    <button class="btn-outline">Заказаць</button>
+                </div>
+            </div>
+
+            <!-- Букет 4 -->
+            <div class="bouquet-card">
+                <div class="bouquet-image">
+                    <img src="bouquet-aristocracy.jpg" alt="Аристократия">
+                </div>
+                <div class="bouquet-info">
+                    <h3 class="bouquet-name">Аристократия</h3>
+                    <p class="bouquet-price">380 BYN</p>
+                    <button class="btn-outline">Заказаць</button>
+                </div>
+            </div>
+
+            <!-- Букет 5 -->
+            <div class="bouquet-card">
+                <div class="bouquet-image">
+                    <img src="bouquet-golden-pastel.jpg" alt="Золотая пастель">
+                </div>
+                <div class="bouquet-info">
+                    <h3 class="bouquet-name">Золотая пастель</h3>
+                    <p class="bouquet-price">290 BYN</p>
+                    <button class="btn-outline">Заказаць</button>
+                </div>
+            </div>
+
+            <!-- Букет 6 -->
+            <div class="bouquet-card">
+                <div class="bouquet-image">
+                    <img src="bouquet-sinyvoka-exclusive.jpg" alt="Эксклюзив Сінявокі">
+                </div>
+                <div class="bouquet-info">
+                    <h3 class="bouquet-name">Эксклюзив Сінявокі</h3>
+                    <p class="bouquet-price">520 BYN</p>
+                    <button class="btn-outline">Заказаць</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================================
+         СЕКЦИЯ: ОФОРМЛЕНИЕ ЗАКАЗА
+         ================================ -->
+    <section class="order-section">
+        <div class="order-container">
+            <div class="section-header">
+                <p class="section-subtitle">Рамантыка пачынаецца тут</p>
+                <h2 class="section-title">Аформіць заказ</h2>
+                <p class="section-description">
+                    Падзяліцеся сваімі пажаданнямі, і мы стварым для вас ідэальны букет,
+                    які будзе радаваць гадамі.
+                </p>
+            </div>
+
+            <form class="order-form" onsubmit="handleSubmit(event)">
+
+                <div class="form-group">
+                    <label class="form-label" for="name">Ваша імя</label>
+                    <input type="text" id="name" class="form-input" placeholder="Напрыклад, Вольга" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="phone">Тэлефон</label>
+                    <input type="tel" id="phone" class="form-input" placeholder="+375 (__)___-__-__" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Электронная пошта</label>
+                    <input type="email" id="email" class="form-input" placeholder="example@mail.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="bouquet">Выбраны букет</label>
+                    <input type="text" id="bouquet" class="form-input" placeholder="Назва або апісанне">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="message">Дадатковыя пажаданні</label>
+                    <textarea id="message" class="form-input" placeholder="Расскажыце больш пра вашы пажаданні..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Пацвердзіць заказ</button>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- ================================
+         ФУТЕР
+         ================================ -->
+    <footer class="footer">
+        <h3 class="footer-brand">Kvetka Sinyvoka</h3>
+        <p class="footer-tagline">Вечная прыгажосць</p>
+
+        <div class="footer-links">
+            <a href="#" class="footer-link">Instagram</a>
+            <a href="#" class="footer-link">Facebook</a>
+            <a href="#" class="footer-link">Кантакты</a>
+            <a href="#" class="footer-link">Дастаўка</a>
+            <a href="#" class="footer-link">Аб нас</a>
+        </div>
+
+        <p class="footer-copyright">
+            © 2024 Kvetka Sinyvoka. Усе правы абаронены.
+        </p>
+    </footer>
+
+    <!-- ================================
+         JAVASCRIPT
+         ================================ -->
+    <script>
+        // Обработка отправки формы
+        function handleSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const bouquet = document.getElementById('bouquet').value;
+
+            alert(`Дзякуй, ${name}! Ваш заказ прыняты.\n\nМы звяжамся з вамі па нумары ${phone} у бліжэйшы час.`);
+
+            // Очистка формы
+            event.target.reset();
+        }
+
+        // Плавная прокрутка для кнопок "Заказать"
+        const orderButtons = document.querySelectorAll('.btn-outline');
+        const orderSection = document.querySelector('.order-section');
+
+        orderButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const bouquetName = e.target.closest('.bouquet-card').querySelector('.bouquet-name').textContent;
+
+                // Прокрутка к форме
+                orderSection.scrollIntoView({ behavior: 'smooth' });
+
+                // Автозаполнение поля "Выбраны букет"
+                setTimeout(() => {
+                    document.getElementById('bouquet').value = bouquetName;
+                    document.getElementById('name').focus();
+                }, 800);
+            });
+        });
+
+        // Анимация появления элементов при скролле (опционально)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Применяем анимацию к карточкам букетов
+        document.querySelectorAll('.bouquet-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = `all 0.6s var(--transition-smooth) ${index * 0.1}s`;
+            observer.observe(card);
+        });
+    </script>
+
+</body>
+</html>
